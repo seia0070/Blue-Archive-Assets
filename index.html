@@ -2,391 +2,203 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <!-- 适配移动端 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>个人主页 | 简约风格</title>
+    <title>Blue Archive Assets</title>
     <style>
-        /* 全局样式重置 */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: "Microsoft YaHei", sans-serif;
+            font-family: "Consolas", "Microsoft YaHei", sans-serif;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
         }
 
-        /* 页面背景 */
         body {
-            background-color: #f5f7fa;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            margin-bottom: 20px;
             color: #333;
-            line-height: 1.6;
+            font-size: 24px;
         }
 
-        /* 导航栏样式 */
-        header {
-            background: linear-gradient(135deg, #4285f4, #3c82f6);
-            color: white;
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 2rem;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-        }
-
-        .nav-links {
-            display: flex;
+        .file-tree {
             list-style: none;
+            padding-left: 20px;
         }
 
-        .nav-links li {
-            margin-left: 2rem;
+        .file-tree li {
+            margin: 8px 0;
+            position: relative;
         }
 
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: #e8f0fe;
-            border-bottom: 2px solid #e8f0fe;
-        }
-
-        /* 主内容区样式 */
-        main {
-            max-width: 1200px;
-            margin: 3rem auto;
-            padding: 0 2rem;
-        }
-
-        /* 简介区域 */
-        .intro {
-            background: white;
-            padding: 3rem;
-            border-radius: 10px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-            margin-bottom: 3rem;
-            display: flex;
-            align-items: center;
-            gap: 3rem;
-        }
-
-        .intro-img {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid #e8f0fe;
-        }
-
-        .intro-text h2 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            color: #4285f4;
-        }
-
-        .intro-text p {
-            font-size: 1.1rem;
-            margin-bottom: 1.5rem;
-            color: #666;
-        }
-
-        .btn {
-            display: inline-block;
-            background: #4285f4;
-            color: white;
-            padding: 0.8rem 2rem;
-            border-radius: 50px;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            border: none;
+        .folder {
             cursor: pointer;
-            font-size: 1rem;
+            color: #2c5282;
+            font-weight: 600;
         }
 
-        .btn:hover {
-            background: #3367d6;
-            transform: translateY(-2px);
+        .folder::before {
+            content: "📁 ";
+            cursor: pointer;
         }
 
-        /* 技能区域 */
-        .skills {
-            background: white;
-            padding: 3rem;
-            border-radius: 10px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-            margin-bottom: 3rem;
+        .folder.collapsed::before {
+            content: "📂 ";
         }
 
-        .skills h2 {
-            text-align: center;
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            color: #4285f4;
+        .file {
+            color: #4a5568;
+            text-decoration: none;
+            pointer-events: auto;
         }
 
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
+        .file::before {
+            content: "📄 ";
         }
 
-        .skill-card {
-            padding: 2rem;
-            border-radius: 10px;
-            background: #f8fbff;
-            text-align: center;
-            transition: all 0.3s ease;
+        .file.img::before {
+            content: "🖼️ ";
         }
 
-        .skill-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(66, 133, 244, 0.1);
+        .sub-tree {
+            list-style: none;
+            padding-left: 25px;
+            display: none;
         }
 
-        .skill-card i {
-            font-size: 3rem;
-            color: #4285f4;
-            margin-bottom: 1rem;
-        }
-
-        .skill-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-        }
-
-        /* 联系区域 */
-        .contact {
-            background: white;
-            padding: 3rem;
-            border-radius: 10px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-        }
-
-        .contact h2 {
-            text-align: center;
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            color: #4285f4;
-        }
-
-        .contact-form {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
+        .sub-tree.show {
             display: block;
-            margin-bottom: 0.5rem;
+        }
+
+        .folder:hover, .file:hover {
+            color: #0071e3;
+            text-decoration: underline;
+        }
+
+        .loading {
             color: #666;
+            padding-left: 20px;
+            font-size: 16px;
         }
 
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 1rem;
-            border: 1px solid #e0e0e0;
-            border-radius: 5px;
-            font-size: 1rem;
-            transition: border 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #4285f4;
-        }
-
-        /* 页脚样式 */
-        footer {
-            background: #202124;
-            color: white;
-            padding: 2rem 0;
-            text-align: center;
-        }
-
-        .footer-text {
-            font-size: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .social-links a {
-            color: white;
-            font-size: 1.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .social-links a:hover {
-            color: #4285f4;
-        }
-
-        /* 移动端适配 */
-        @media (max-width: 768px) {
-            .nav-container {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .nav-links {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            .nav-links li {
-                margin: 0.5rem 1rem;
-            }
-
-            .intro {
-                flex-direction: column;
-                text-align: center;
-                gap: 2rem;
-            }
-
-            .intro-img {
-                width: 150px;
-                height: 150px;
-            }
-
-            .intro-text h2 {
-                font-size: 1.8rem;
-            }
-
-            .skills, .contact, .intro {
-                padding: 2rem 1.5rem;
-            }
+        .error {
+            color: #dc2626;
+            padding-left: 20px;
+            font-size: 16px;
         }
     </style>
-    <!-- 引入图标库 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- 导航栏 -->
-    <header>
-        <div class="nav-container">
-            <div class="logo">我的主页</div>
-            <ul class="nav-links">
-                <li><a href="#home">首页</a></li>
-                <li><a href="#skills">技能</a></li>
-                <li><a href="#contact">联系我</a></li>
-            </ul>
-        </div>
-    </header>
-
-    <!-- 主内容区 -->
-    <main id="home">
-        <!-- 简介区域 -->
-        <section class="intro">
-            <img src="https://picsum.photos/200/200" alt="个人头像" class="intro-img">
-            <div class="intro-text">
-                <h2>你好，我是一名前端开发者</h2>
-                <p>专注于Web前端开发，擅长HTML、CSS、JavaScript，热爱创造美观且易用的用户界面。拥有丰富的响应式网站开发经验，注重用户体验和代码质量。</p>
-                <a href="#contact" class="btn">联系我</a>
-            </div>
-        </section>
-
-        <!-- 技能区域 -->
-        <section class="skills" id="skills">
-            <h2>我的技能</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <i class="fab fa-html5"></i>
-                    <h3>HTML5</h3>
-                    <p>精通HTML5语义化标签，能够构建结构清晰、易维护的网页结构。</p>
-                </div>
-                <div class="skill-card">
-                    <i class="fab fa-css3-alt"></i>
-                    <h3>CSS3</h3>
-                    <p>熟练使用CSS3、Flex、Grid、动画等特性，打造美观的响应式界面。</p>
-                </div>
-                <div class="skill-card">
-                    <i class="fab fa-js"></i>
-                    <h3>JavaScript</h3>
-                    <p>掌握原生JS，能够实现交互效果、数据处理和前端逻辑开发。</p>
-                </div>
-                <div class="skill-card">
-                    <i class="fab fa-react"></i>
-                    <h3>React</h3>
-                    <p>了解React框架，能够开发组件化、高性能的前端应用。</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 联系区域 -->
-        <section class="contact" id="contact">
-            <h2>联系我</h2>
-            <form class="contact-form">
-                <div class="form-group">
-                    <label for="name">姓名</label>
-                    <input type="text" id="name" placeholder="请输入你的姓名" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">邮箱</label>
-                    <input type="email" id="email" placeholder="请输入你的邮箱" required>
-                </div>
-                <div class="form-group">
-                    <label for="message">留言</label>
-                    <textarea id="message" rows="5" placeholder="请输入你的留言" required></textarea>
-                </div>
-                <button type="submit" class="btn">发送留言</button>
-            </form>
-        </section>
-    </main>
-
-    <!-- 页脚 -->
-    <footer>
-        <div class="social-links">
-            <a href="#"><i class="fab fa-github"></i></a>
-            <a href="#"><i class="fab fa-weixin"></i></a>
-            <a href="#"><i class="fab fa-qq"></i></a>
-        </div>
-        <div class="footer-text">
-            © 2025 我的个人主页 | 保留所有权利
-        </div>
-    </footer>
+    <h1>关于游戏《蔚蓝档案》的素材</h1>
+    <ul class="file-tree" id="root-file-tree"></ul>
 
     <script>
-        // 表单提交提示
-        const contactForm = document.querySelector('.contact-form');
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('留言发送成功！我会尽快回复你。');
-            this.reset();
-        });
+        const IMG_EXTENSIONS = ['png', 'jpg', 'jpeg', 'gif', 'bmp', 'webp'];
+        
+        function generateTargetId(path) {
+            return path.replace(/\//g, '-').toLowerCase() + '-sub';
+        }
 
-        // 平滑滚动
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
+        function buildFileTree(parentElement, data, parentPath = '') {
+            if (Array.isArray(data)) {
+                data.forEach(item => {
+                    if (typeof item === 'object' && item !== null) {
+                        Object.entries(item).forEach(([folderName, folderContent]) => {
+                            const currentPath = parentPath ? `${parentPath}/${folderName}` : folderName;
+                            createFolderNode(parentElement, folderName, folderContent, currentPath);
+                        });
+                    }
                 });
+            } else if (typeof data === 'object' && data !== null) {
+                Object.entries(data).forEach(([folderName, folderContent]) => {
+                    const currentPath = parentPath ? `${parentPath}/${folderName}` : folderName;
+                    createFolderNode(parentElement, folderName, folderContent, currentPath);
+                });
+            } else if (Array.isArray(data)) {
+                data.forEach(fileName => {
+                    createFileNode(parentElement, fileName, parentPath);
+                });
+            }
+        }
+
+        function createFolderNode(parentElement, folderName, folderContent, folderPath) {
+            const li = document.createElement('li');
+            
+            const folderDiv = document.createElement('div');
+            folderDiv.className = 'folder';
+            folderDiv.textContent = folderName;
+            const targetId = generateTargetId(folderPath);
+            folderDiv.setAttribute('data-target', targetId);
+            
+            const subTreeUl = document.createElement('ul');
+            subTreeUl.id = targetId;
+            subTreeUl.className = 'sub-tree';
+            
+            li.appendChild(folderDiv);
+            li.appendChild(subTreeUl);
+            parentElement.appendChild(li);
+            
+            if (typeof folderContent === 'object' && !Array.isArray(folderContent)) {
+                buildFileTree(subTreeUl, folderContent, folderPath);
+            } else if (Array.isArray(folderContent)) {
+                folderContent.forEach(fileName => {
+                    createFileNode(subTreeUl, fileName, folderPath);
+                });
+            }
+
+            folderDiv.addEventListener('click', function() {
+                this.classList.toggle('collapsed');
+                const targetId = this.getAttribute('data-target');
+                const subTree = document.getElementById(targetId);
+                subTree.classList.toggle('show');
             });
-        });
+        }
+
+        function createFileNode(parentElement, fileName, folderPath) {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            
+            const fileFullPath = folderPath ? `${folderPath}/${fileName}` : fileName;
+            a.href = fileFullPath;
+            a.textContent = fileName;
+            
+            const fileExt = fileName.split('.').pop().toLowerCase();
+            if (IMG_EXTENSIONS.includes(fileExt)) {
+                a.className = 'file img';
+            } else {
+                a.className = 'file';
+            }
+            
+            li.appendChild(a);
+            parentElement.appendChild(li);
+        }
+
+        async function initFileTree() {
+            const rootTree = document.getElementById('root-file-tree');
+            rootTree.innerHTML = '<li class="loading">正在加载文件列表...</li>';
+
+            try {
+                const response = await fetch('index.json');
+                if (!response.ok) {
+                    throw new Error(`请求失败：${response.status} ${response.statusText}`);
+                }
+                const jsonData = await response.json();
+                
+                rootTree.innerHTML = '';
+                buildFileTree(rootTree, jsonData);
+            } catch (error) {
+                rootTree.innerHTML = `<li class="error">加载失败：${error.message}</li>`;
+                console.error('加载index.json出错：', error);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', initFileTree);
     </script>
 </body>
 </html>
