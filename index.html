@@ -10,11 +10,10 @@
             padding: 0;
             box-sizing: border-box;
             font-family: "Consolas", "Microsoft YaHei", sans-serif;
-            /* 禁止文本选中 - 兼容所有主流浏览器 */
-            -webkit-user-select: none;  /* Chrome/Safari/Opera */
-            -moz-user-select: none;     /* Firefox */
-            -ms-user-select: none;      /* IE/Edge */
-            user-select: none;          /* 标准属性 */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
         }
 
         body {
@@ -82,14 +81,12 @@
             text-decoration: underline;
         }
 
-        /* 加载提示样式 */
         .loading {
             color: #666;
             padding-left: 20px;
             font-size: 16px;
         }
 
-        /* 错误提示样式 */
         .error {
             color: #dc2626;
             padding-left: 20px;
@@ -99,25 +96,19 @@
 </head>
 <body>
     <h1>关于游戏《蔚蓝档案》的素材</h1>
-    <!-- 空的文件树容器，后续动态生成 -->
     <ul class="file-tree" id="root-file-tree"></ul>
 
     <script>
-        // 图片文件后缀列表，用于区分图片文件样式
         const IMG_EXTENSIONS = ['png', 'jpg', 'jpeg', 'gif', 'bmp', 'webp'];
         
-        // 生成唯一的target ID（避免重复）
         function generateTargetId(path) {
             return path.replace(/\//g, '-').toLowerCase() + '-sub';
         }
 
-        // 递归生成文件/文件夹DOM结构
         function buildFileTree(parentElement, data, parentPath = '') {
-            // 遍历数据（支持对象/数组类型）
             if (Array.isArray(data)) {
                 data.forEach(item => {
                     if (typeof item === 'object' && item !== null) {
-                        // 处理数组中的对象（如[{"spine": {...}}, {"video": [...]}]）
                         Object.entries(item).forEach(([folderName, folderContent]) => {
                             const currentPath = parentPath ? `${parentPath}/${folderName}` : folderName;
                             createFolderNode(parentElement, folderName, folderContent, currentPath);
@@ -125,52 +116,42 @@
                     }
                 });
             } else if (typeof data === 'object' && data !== null) {
-                // 处理文件夹下的子文件夹/文件（如spine下的CH0295_home）
                 Object.entries(data).forEach(([folderName, folderContent]) => {
                     const currentPath = parentPath ? `${parentPath}/${folderName}` : folderName;
                     createFolderNode(parentElement, folderName, folderContent, currentPath);
                 });
             } else if (Array.isArray(data)) {
-                // 处理文件数组（如video下的["title"]）
                 data.forEach(fileName => {
                     createFileNode(parentElement, fileName, parentPath);
                 });
             }
         }
 
-        // 创建文件夹节点
         function createFolderNode(parentElement, folderName, folderContent, folderPath) {
             const li = document.createElement('li');
             
-            // 文件夹标题
             const folderDiv = document.createElement('div');
             folderDiv.className = 'folder';
             folderDiv.textContent = folderName;
             const targetId = generateTargetId(folderPath);
             folderDiv.setAttribute('data-target', targetId);
             
-            // 子目录容器
             const subTreeUl = document.createElement('ul');
             subTreeUl.id = targetId;
             subTreeUl.className = 'sub-tree';
             
-            // 追加到父节点
             li.appendChild(folderDiv);
             li.appendChild(subTreeUl);
             parentElement.appendChild(li);
             
-            // 判断文件夹内容类型：是子文件夹（对象）还是文件（数组）
             if (typeof folderContent === 'object' && !Array.isArray(folderContent)) {
-                // 子文件夹，递归生成
                 buildFileTree(subTreeUl, folderContent, folderPath);
             } else if (Array.isArray(folderContent)) {
-                // 文件数组，生成文件节点
                 folderContent.forEach(fileName => {
                     createFileNode(subTreeUl, fileName, folderPath);
                 });
             }
 
-            // 绑定文件夹折叠/展开事件
             folderDiv.addEventListener('click', function() {
                 this.classList.toggle('collapsed');
                 const targetId = this.getAttribute('data-target');
@@ -179,17 +160,14 @@
             });
         }
 
-        // 创建文件节点
         function createFileNode(parentElement, fileName, folderPath) {
             const li = document.createElement('li');
             const a = document.createElement('a');
             
-            // 拼接文件完整路径
             const fileFullPath = folderPath ? `${folderPath}/${fileName}` : fileName;
             a.href = fileFullPath;
             a.textContent = fileName;
             
-            // 判断是否为图片文件，添加对应样式
             const fileExt = fileName.split('.').pop().toLowerCase();
             if (IMG_EXTENSIONS.includes(fileExt)) {
                 a.className = 'file img';
@@ -201,31 +179,25 @@
             parentElement.appendChild(li);
         }
 
-        // 初始化：读取index.json并生成文件树
         async function initFileTree() {
             const rootTree = document.getElementById('root-file-tree');
-            // 显示加载提示
             rootTree.innerHTML = '<li class="loading">正在加载文件列表...</li>';
 
             try {
-                // 读取同目录下的index.json
                 const response = await fetch('index.json');
                 if (!response.ok) {
                     throw new Error(`请求失败：${response.status} ${response.statusText}`);
                 }
                 const jsonData = await response.json();
                 
-                // 清空加载提示，生成文件树
                 rootTree.innerHTML = '';
                 buildFileTree(rootTree, jsonData);
             } catch (error) {
-                // 显示错误提示
                 rootTree.innerHTML = `<li class="error">加载失败：${error.message}</li>`;
                 console.error('加载index.json出错：', error);
             }
         }
 
-        // 页面加载完成后初始化
         window.addEventListener('DOMContentLoaded', initFileTree);
     </script>
 </body>
